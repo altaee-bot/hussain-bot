@@ -18,6 +18,7 @@
 التثبيت:  pip install "python-telegram-bot>=21"
 التشغيل:  python bot.py
 """
+import os
 import asyncio
 import html
 import logging
@@ -36,13 +37,17 @@ from telegram.ext import (
     TypeHandler,
     filters,
 )
-
+load_dotenv()
 # ══════════════════════════════════════════════════════════════
 # 1) الاعدادات
 # ══════════════════════════════════════════════════════════════
-BOT_TOKEN = "8568348317:AAF6CAFYBFsn-mulPFs2z0IYlRTUJ73FLjw"
-ADMIN_IDS = {7769271031}  # ضيف ايدي المطورين هنا
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+if not BOT_TOKEN:
+    raise ValueError("خطأ: لم يتم العثور على BOT_TOKEN في متغيرات البيئة!")
 
+# تحويل النص المفصول بفواصل إلى مجموعة (set) من الأرقام الصحيحة (int)
+raw_admins = os.getenv("ADMIN_IDS", "")
+ADMIN_IDS = {int(x.strip()) for x in raw_admins.split(",") if x.strip().isdigit()}
 BASE_DIR = Path(__file__).resolve().parent
 DB_FILE = BASE_DIR / "bot.db"            # قاعدة البيانات
 BACKUP_DIR = BASE_DIR / "backups"        # مجلد النسخ الاحتياطية
