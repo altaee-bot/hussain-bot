@@ -19,6 +19,7 @@
 التشغيل:  python bot.py
 """
 import os
+from dotenv import load_dotenv
 import asyncio
 import html
 import logging
